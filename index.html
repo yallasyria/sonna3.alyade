@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>صناع الريادة | حقائب إلكترونية</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--surface:#fff;--ink:#17332a;--muted:#5d7a6d;--green:#9ee0c0;--green-d:#2d7b5a;--mint:#eefaf4;--line:#dcefe5;--onGreen:#0e3b2a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
+
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal",system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.7}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--surface);border-bottom:1px solid var(--line);z-index:5}
+.bar{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--green);color:var(--onGreen);display:grid;place-items:center;font-style:normal}
+button{font:inherit;cursor:pointer}
+.cartbtn{background:var(--mint);color:var(--green-d);border:0;border-radius:999px;padding:8px 16px;font-weight:700}
+.cartbtn b{background:var(--green);color:var(--onGreen);border-radius:999px;padding:0 8px;margin-inline-start:6px}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.hero{background:var(--green);color:var(--onGreen);padding:48px 0 100px;position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,60 C150,110 300,10 450,60 C600,110 750,10 900,60 C1050,110 1150,30 1200,60 L1200,120 L0,120 Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,60 C150,110 300,10 450,60 C600,110 750,10 900,60 C1050,110 1150,30 1200,60 L1200,120 L0,120 Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.hero::before{height:90px;background:var(--mint);transform:scaleX(-1)}
+.hero::after{height:60px;background:var(--bg)}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{display:flex;align-items:center;gap:14px}
+.mark{width:56px;height:56px;border-radius:16px;background:var(--onGreen);color:var(--green);display:grid;place-items:center;font-size:30px;font-weight:800}
+.cta{display:inline-block;margin-top:20px;background:var(--onGreen);color:#fff;border-radius:12px;padding:12px 26px;font-weight:800;text-decoration:none}
+#shop{scroll-margin-top:70px}#about{scroll-margin-top:60px}
+.tools{margin-bottom:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 16px}
+.chip[aria-pressed="true"]{background:var(--green);color:var(--onGreen);border-color:var(--green)}
+.social{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}
+.social a{color:var(--onGreen);font-weight:700}
+.hero h1{font-size:clamp(28px,6vw,48px);line-height:1.25;margin:0 0 12px;font-weight:800;max-width:14em}
+.hero p{max-width:34em;margin:0;font-size:18px;opacity:.95}
+section{padding:36px 0}
+h2{font-size:26px;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:14.5px;flex:1;white-space:pre-line}
+.tag{font-size:12.5px;color:var(--green-d);font-weight:700}
+.row{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.price{font-size:22px;font-weight:800;color:var(--green-d)}
+.btn{background:var(--green);color:var(--onGreen);border:0;border-radius:10px;padding:9px 16px;font-weight:700}
+.btn:hover{background:var(--green-d)}
+.btn.ghost{background:var(--mint);color:var(--green-d)}
+.btn.del{background:none;color:#c0392b;padding:4px 8px;font-weight:500}
+.empty{border:2px dashed var(--line);border-radius:16px;padding:44px 18px;text-align:center;color:var(--muted)}
+.panel{background:var(--mint);border-radius:16px;padding:18px;margin-bottom:24px}
+.panel h3{margin:0 0 12px}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+input,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+textarea{grid-column:1/-1;min-height:70px}
+.f .btn{grid-column:1/-1}
+.ord{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:8px;font-size:14.5px}
+footer{padding:26px 0;text-align:center;background:var(--green);color:var(--onGreen);font-size:14px}
+.nav{margin-inline-start:auto;margin-inline-end:14px;color:var(--green-d);font-weight:700;text-decoration:none}
+.about{background:var(--mint)}
+.about .card{background:var(--surface)}
+.about .lead{max-width:46em;font-size:17px;margin:0 0 20px}
+.about ul{margin:0;padding-inline-start:20px}
+.about li{margin-bottom:8px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;z-index:9}
+.ov.on{display:block}
+.drawer{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(390px,100%);background:var(--surface);padding:20px 18px;padding-top:calc(20px + env(safe-area-inset-top,0px));padding-bottom:calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px}
+.drawer h3{margin:0;display:flex;justify-content:space-between;align-items:center}
+.x{background:none;border:0;font-size:26px;color:var(--ink)}
+.items{flex:1;overflow:auto}
+.it{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:18px}
+.msg{color:var(--green-d);font-weight:700;text-align:center;min-height:1.5em}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="logo"><i>ص</i>صناع الريادة</div>
+<a class="nav" href="#about">من نحن</a><button class="cartbtn" id="open">السلة<b id="cnt">0</b></button>
+</div></header>
+
+<div class="hero"><div class="wrap">
+<h1><span class="mark">ص</span>صناع الريادة</h1>
+<p>حقائب تدريبية عملية في بناء القدرات وريادة الأعمال والتنمية المجتمعية، جاهزة لتبدأ بها اليوم.</p>
+<a class="cta" href="#shop">تصفّح الحقائب</a>
+</div></div>
+
+<section><div class="wrap">
+<div id="admin" hidden>
+<div class="panel"><h3>إضافة حقيبة جديدة</h3>
+<div class="f">
+<input id="pn" placeholder="اسم الحقيبة">
+<input id="pc" placeholder="القسم (مثال: التسويق)">
+<input id="pp" type="number" min="0" step="0.01" placeholder="السعر بالدولار">
+<textarea id="pd" placeholder="وصف الحقيبة"></textarea>
+<button class="btn" id="padd">نشر الحقيبة</button>
+</div><div class="msg" id="pmsg"></div></div>
+<div class="panel"><h3>روابط التواصل</h3><div class="f"><input id="sw" dir="ltr" placeholder="واتساب بالصيغة الدولية، مثل 9627XXXXXXXX"><input id="se" dir="ltr" placeholder="البريد الإلكتروني"><input id="si" dir="ltr" placeholder="اسم حساب إنستغرام"><button class="btn" id="ssave">حفظ الروابط</button></div><div class="msg" id="smsg"></div></div>
+<div class="panel"><h3>الطلبات الواردة</h3><div id="orders"><div class="sub">لا توجد طلبات بعد.</div></div></div>
+</div>
+<h2 id="shop">الحقائب</h2>
+<div class="tools"><input id="q" type="search" placeholder="ابحث عن حقيبة"></div>
+<div class="chips" id="chips" hidden></div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section class="about" id="about"><div class="wrap">
+<h2>من نحن</h2>
+<h3 class="sub">لمحة عن الفريق</h3>
+<p class="lead">فريق متخصص في تصميم الحقائب التدريبية في مجالات بناء القدرات وريادة الأعمال والتنمية المجتمعية. نحوّل الاحتياجات التدريبية الحقيقية للفئات المستهدفة إلى حقائب عملية متكاملة، تجمع بين المحتوى المعرفي والأنشطة التفاعلية وأدوات التطبيق، بحيث يخرج المتدرب بمهارة يستطيع توظيفها في مشروعه أو مجتمعه.</p>
+<div class="grid">
+<div class="card"><h3>ما نقدمه</h3><ul>
+<li>تحليل الاحتياج التدريبي وتحديد الأهداف والمخرجات</li>
+<li>تصميم دليل المدرب ودليل المتدرب</li>
+<li>أنشطة وتمارين تطبيقية وأدوات تقييم قبلي وبعدي</li>
+<li>عروض تقديمية وأوراق عمل ونماذج جاهزة للاستخدام</li>
+<li>تكييف الحقيبة مع السياق المحلي وطبيعة الفئة المستهدفة</li>
+</ul></div>
+<div class="card"><h3>ما يميزنا</h3><ul>
+<li>الربط بين التدريب والأثر الفعلي على أرض الواقع</li>
+<li>منهجية تشاركية تضع المتدرب في مركز التعلم</li>
+<li>جودة في التصميم ووضوح في التنفيذ</li>
+</ul></div>
+</div></div></section>
+
+<footer><div class="social" id="social"></div>© صناع الريادة<div><a href="#" id="alogin" style="color:inherit;font-size:12px;opacity:.7">دخول المدير</a></div></footer>
+
+<div class="ov" id="ov"><aside class="drawer" role="dialog" aria-label="السلة">
+<h3>سلة المشتريات<button class="x" id="close" aria-label="إغلاق">×</button></h3>
+<div class="items" id="items"></div>
+<div class="total"><span>المجموع</span><span id="tot">$0</span></div>
+<input id="cn" placeholder="اسمك">
+<input id="cc" placeholder="رقم الهاتف أو البريد">
+<button class="btn" id="pay">إرسال الطلب</button>
+<div class="msg" id="msg"></div>
+</aside></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
