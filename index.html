@@ -76,12 +76,17 @@ footer{padding:26px 0;text-align:center;background:var(--green);color:var(--onGr
 .it{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .total{display:flex;justify-content:space-between;font-weight:800;font-size:18px}
 .msg{color:var(--green-d);font-weight:700;text-align:center;min-height:1.5em}
+.tbl{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.tbl th,.tbl td{padding:11px 14px;text-align:right;border-bottom:1px solid var(--line)}
+.tbl th{background:var(--mint);color:var(--green-d)}
+.tbl td:last-child{white-space:nowrap}
+#prices{scroll-margin-top:70px}
 </style>
 </head>
 <body>
 <header><div class="wrap bar">
 <div class="logo"><i>ص</i>صناع الريادة</div>
-<a class="nav" href="#about">من نحن</a><button class="cartbtn" id="open">السلة<b id="cnt">0</b></button>
+<a class="nav" href="#prices">الأسعار</a><a class="nav" href="#about" style="margin-inline-start:0">من نحن</a><button class="cartbtn" id="open">السلة<b id="cnt">0</b></button>
 </div></header>
 
 <div class="hero"><div class="wrap">
@@ -91,15 +96,9 @@ footer{padding:26px 0;text-align:center;background:var(--green);color:var(--onGr
 </div></div>
 
 <section><div class="wrap">
+<div id="login" class="panel" hidden><h3>دخول المدير</h3><div class="f"><input id="le" type="email" dir="ltr" placeholder="البريد الإلكتروني" autocomplete="username"><input id="lp" type="password" dir="ltr" placeholder="كلمة المرور" autocomplete="current-password"><button class="btn" id="lgo">دخول</button></div><div class="msg" id="lmsg"></div></div>
 <div id="admin" hidden>
-<div class="panel"><h3>إضافة حقيبة جديدة</h3>
-<div class="f">
-<input id="pn" placeholder="اسم الحقيبة">
-<input id="pc" placeholder="القسم (مثال: التسويق)">
-<input id="pp" type="number" min="0" step="0.01" placeholder="السعر بالدولار">
-<textarea id="pd" placeholder="وصف الحقيبة"></textarea>
-<button class="btn" id="padd">نشر الحقيبة</button>
-</div><div class="msg" id="pmsg"></div></div>
+<div class="panel"><h3>إضافة حقيبة جديدة</h3><div class="f"><input id="pn" placeholder="اسم الحقيبة"><input id="pc" placeholder="القسم (مثال: التسويق)"><input id="pp" type="number" min="0" step="0.01" placeholder="السعر بالدولار"><textarea id="pd" placeholder="وصف الحقيبة"></textarea><button class="btn" id="padd">نشر الحقيبة</button></div><div class="msg" id="pmsg"></div></div>
 <div class="panel"><h3>روابط التواصل</h3><div class="f"><input id="sw" dir="ltr" placeholder="واتساب بالصيغة الدولية، مثل 9627XXXXXXXX"><input id="se" dir="ltr" placeholder="البريد الإلكتروني"><input id="si" dir="ltr" placeholder="اسم حساب إنستغرام"><button class="btn" id="ssave">حفظ الروابط</button></div><div class="msg" id="smsg"></div></div>
 <div class="panel"><h3>الطلبات الواردة</h3><div id="orders"><div class="sub">لا توجد طلبات بعد.</div></div></div>
 </div>
@@ -108,6 +107,8 @@ footer{padding:26px 0;text-align:center;background:var(--green);color:var(--onGr
 <div class="chips" id="chips" hidden></div>
 <div class="grid" id="grid"></div>
 </div></section>
+
+<section id="prices"><div class="wrap"><h2>قائمة الأسعار</h2><p class="sub">أسعار جميع الحقائب بالدولار.</p><div id="plist"></div></div></section>
 
 <section class="about" id="about"><div class="wrap">
 <h2>من نحن</h2>
@@ -128,7 +129,7 @@ footer{padding:26px 0;text-align:center;background:var(--green);color:var(--onGr
 </ul></div>
 </div></div></section>
 
-<footer><div class="social" id="social"></div>© صناع الريادة<div><a href="#" id="alogin" style="color:inherit;font-size:12px;opacity:.7">دخول المدير</a></div></footer>
+<footer><div class="social" id="social"></div>© صناع الريادة<div style="margin-top:6px"><a href="#" id="alogin" style="color:inherit;font-size:12px;opacity:.75">دخول المدير</a><a href="#" id="alogout" hidden style="color:inherit;font-size:12px;opacity:.75">تسجيل الخروج</a></div></footer>
 
 <div class="ov" id="ov"><aside class="drawer" role="dialog" aria-label="السلة">
 <h3>سلة المشتريات<button class="x" id="close" aria-label="إغلاق">×</button></h3>
@@ -140,6 +141,73 @@ footer{padding:26px 0;text-align:center;background:var(--green);color:var(--onGr
 <div class="msg" id="msg"></div>
 </aside></div>
 
-<script src="/app.js"></script>
+<script type="module">
+/* ===== إعدادات Supabase: الصق بياناتك هنا ===== */
+const SUPABASE_URL="https://hhzdpsennrmvlvmbhugj.supabase.co";   /* رابط المشروع Project URL */
+const SUPABASE_KEY="sb_publishable_qGV7cn1Xf6s8FxTJIxYMPw_vwHpq5hH";   /* المفتاح العام anon / publishable key */
+/* ============================================= */
+import {createClient} from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/+esm";
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var q="",cat="الكل",prods=[],cart=[],isAdmin=false,wa="",lastSet={};
+var sb=(SUPABASE_URL&&SUPABASE_KEY)?createClient(SUPABASE_URL,SUPABASE_KEY):null;
+function drawChips(){var c=["الكل"];prods.forEach(function(x){if(c.indexOf(x.category)<0)c.push(x.category)});if(c.indexOf(cat)<0)cat="الكل";$("chips").hidden=c.length<3;$("chips").innerHTML=c.map(function(k){return '<button class="chip" aria-pressed="'+(k==cat)+'" data-c="'+esc(k)+'">'+esc(k)+'</button>'}).join("")}
+function drawGrid(){
+ var list=prods.filter(function(x){return (cat=="الكل"||x.category==cat)&&(!q||(x.name+" "+x.description+" "+x.category).indexOf(q)>-1)});drawChips();
+ $("grid").innerHTML=list.length?list.map(function(x){return '<div class="card"><span class="tag">'+esc(x.category)+'</span><h3>'+esc(x.name)+'</h3><p>'+esc(x.description)+'</p><div class="row"><span class="price">$'+esc(x.price)+'</span><span>'+(isAdmin?'<button class="btn del" data-e="'+esc(x.id)+'">السعر</button><button class="btn del" data-d="'+esc(x.id)+'">حذف</button>':'')+'<button class="btn" data-a="'+esc(x.id)+'">أضف للسلة</button></span></div></div>'}).join(""):'<div class="empty" style="grid-column:1/-1">'+(prods.length?"لا توجد نتائج مطابقة.":"لا توجد حقائب حاليًا. تابعنا قريبًا.")+'</div>'}
+function drawPrices(){
+ $("plist").innerHTML=prods.length?'<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>الحقيبة</th><th>القسم</th><th>السعر</th></tr></thead><tbody>'+prods.slice().sort(function(a,b){return (a.category+a.name).localeCompare(b.category+b.name,"ar")}).map(function(x){return '<tr><td>'+esc(x.name)+'</td><td>'+esc(x.category)+'</td><td><b>$'+esc(x.price)+'</b></td></tr>'}).join("")+'</tbody></table></div>':'<div class="empty">ستُضاف الأسعار قريبًا.</div>'}
+function drawCart(){
+ var t=0;$("cnt").textContent=cart.length;
+ $("items").innerHTML=cart.length?cart.map(function(x,k){t+=Number(x.price);return '<div class="it"><span>'+esc(x.name)+'</span><span>$'+esc(x.price)+' <button class="btn del" data-r="'+k+'">حذف</button></span></div>'}).join(""):'<div class="empty">السلة فارغة.</div>';
+ $("tot").textContent="$"+t}
+function drawSocial(d){var a=[],w=wa=String(d.w||"").replace(/\D/g,""),e=String(d.e||"").trim(),i=String(d.i||"").replace(/^@/,"").replace(/[^A-Za-z0-9._]/g,"");
+ if(w)a.push('<a href="https://wa.me/'+w+'" target="_blank" rel="noopener">واتساب</a>');
+ if(/^[^\s@<>"']+@[^\s@<>"']+$/.test(e))a.push('<a href="mailto:'+e+'">البريد</a>');
+ if(i)a.push('<a href="https://instagram.com/'+i+'" target="_blank" rel="noopener">إنستغرام</a>');
+ $("social").innerHTML=a.join("")}
+function fillSet(d){$("sw").value=d.w||"";$("se").value=d.e||"";$("si").value=d.i||""}
+function renderOrders(rows){$("orders").innerHTML=rows.length?rows.map(function(o){return '<div class="ord"><b>'+esc(o.name)+'</b> — '+esc(o.contact)+'<br>'+esc(o.items)+'<br>المجموع: $'+esc(o.total)+' — '+(o.status=="done"?"تم التواصل":"جديد")+' <button class="btn del" data-o="'+o.id+'" data-s="'+esc(o.status)+'">'+(o.status=="done"?"إعادة كجديد":"تم التواصل")+'</button></div>'}).join(""):'<div class="sub">لا توجد طلبات بعد.</div>'}
+async function loadProducts(){var r=await sb.from("products").select("*").order("created_at",{ascending:false});if(r.error)return;prods=r.data.map(function(o){o.category=o.category||"عام";o.description=o.description||"";return o});drawGrid();drawPrices()}
+async function loadSettings(){var r=await sb.from("settings").select("*").eq("id",1).maybeSingle();lastSet=r.data||{};drawSocial(lastSet);if(isAdmin)fillSet(lastSet)}
+async function loadOrders(){var r=await sb.from("orders").select("*").order("created_at",{ascending:false}).limit(200);if(!r.error)renderOrders(r.data)}
+async function order(){
+ var n=$("cn").value.trim(),c=$("cc").value.trim();
+ if(!cart.length){$("msg").textContent="أضف حقيبة أولًا.";return}
+ if(!n||!c){$("msg").textContent="أدخل اسمك ووسيلة التواصل.";return}
+ if(!sb){$("msg").textContent="المتجر غير مهيأ بعد.";return}
+ var t=0,names=cart.map(function(x){t+=Number(x.price);return x.name}).join("، ");
+ var r=await sb.from("orders").insert({name:n.slice(0,100),contact:c.slice(0,120),items:names.slice(0,1000),total:t});
+ if(r.error){$("msg").textContent="تعذّر إرسال الطلب، حاول لاحقًا.";return}
+ cart=[];drawCart();$("msg").textContent="تم إرسال طلبك، وسيتواصل معك مدير الصفحة قريبًا.";
+ if(wa){var l=document.createElement("a");l.href="https://wa.me/"+wa+"?text="+encodeURIComponent("مرحبًا، أرسلت طلبًا لشراء: "+names);l.target="_blank";l.rel="noopener";l.textContent=" أو تواصل عبر واتساب";$("msg").appendChild(l)}}
+if(sb){
+ loadProducts();loadSettings();
+ sb.auth.onAuthStateChange(function(ev,session){isAdmin=!!session;$("admin").hidden=!isAdmin;$("login").hidden=true;$("alogin").hidden=isAdmin;$("alogout").hidden=!isAdmin;drawGrid();if(isAdmin){fillSet(lastSet);setTimeout(loadOrders,0)}})
+}
+document.addEventListener("click",async function(e){
+ var t=e.target.closest("button");
+ if(e.target.id=="ov"||(t&&t.id=="close"))$("ov").classList.remove("on");
+ if(e.target.closest("#alogin")){e.preventDefault();$("login").hidden=false;$("le").focus();return}
+ if(e.target.closest("#alogout")){e.preventDefault();sb.auth.signOut();return}
+ if(!t)return;
+ if(t.id=="open")$("ov").classList.add("on");
+ if(t.dataset.c){cat=t.dataset.c;drawGrid()}
+ if(t.dataset.a){var p=prods.filter(function(x){return x.id==t.dataset.a})[0];if(p&&cart.indexOf(p)<0)cart.push(p);drawCart();$("ov").classList.add("on");$("msg").textContent=""}
+ if(t.dataset.r){cart.splice(+t.dataset.r,1);drawCart()}
+ if(t.dataset.d&&confirm("حذف هذه الحقيبة؟")){await sb.from("products").delete().eq("id",t.dataset.d);loadProducts()}
+ if(t.dataset.e){var np=prompt("السعر الجديد بالدولار");if(np!==null&&np.trim()!==""&&!isNaN(parseFloat(np))){await sb.from("products").update({price:parseFloat(np)}).eq("id",t.dataset.e);loadProducts()}}
+ if(t.dataset.o){await sb.from("orders").update({status:t.dataset.s=="done"?"new":"done"}).eq("id",t.dataset.o);loadOrders()}
+ if(t.id=="pay")order();
+ if(t.id=="lgo"){var r=await sb.auth.signInWithPassword({email:$("le").value.trim(),password:$("lp").value});if(r.error)$("lmsg").textContent="بيانات الدخول غير صحيحة.";else $("lp").value=""}
+ if(t.id=="padd"){var n=$("pn").value.trim(),pr=parseFloat($("pp").value);
+  if(!n||isNaN(pr)){$("pmsg").textContent="أدخل الاسم والسعر.";return}
+  var r2=await sb.from("products").insert({name:n,category:$("pc").value.trim()||"عام",price:pr,description:$("pd").value.trim()});
+  if(r2.error){$("pmsg").textContent="تعذّر النشر، تأكد من تسجيل الدخول."}else{["pn","pc","pp","pd"].forEach(function(i){$(i).value=""});$("pmsg").textContent="تم نشر الحقيبة.";loadProducts()}}
+ if(t.id=="ssave"){var r3=await sb.from("settings").update({w:$("sw").value,e:$("se").value,i:$("si").value}).eq("id",1);$("smsg").textContent=r3.error?"تعذّر الحفظ.":"تم حفظ الروابط.";if(!r3.error)loadSettings()}
+});
+$("q").addEventListener("input",function(){q=this.value.trim();drawGrid()});
+drawGrid();drawPrices();drawCart();
+</script>
 </body>
 </html>
